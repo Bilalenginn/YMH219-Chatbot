@@ -13,6 +13,7 @@ namespace ChatbotApp
 
         private readonly ChatServisi _servis;
         private bool _mesgul;
+        private bool _kaydedilmemisDegisiklik;
 
         public AnaForm()
         {
@@ -57,6 +58,7 @@ namespace ChatbotApp
                 return;
 
             _servis.GecmisiTemizle();
+            _kaydedilmemisDegisiklik = false;
             rtbSohbet.Clear();
             SistemNotuYaz("Geçmiş temizlendi. Bot önceki mesajları artık hatırlamıyor.");
             DurumYaz("Geçmiş temizlendi");
@@ -71,21 +73,47 @@ namespace ChatbotApp
                 return;
             }
 
+            await GecmisiKaydetAsync();
+        }
+
+        private async void AnaForm_FormClosing(object? sender, FormClosingEventArgs e)
+        {
+            if (e.CloseReason != CloseReason.UserClosing ||
+                !_kaydedilmemisDegisiklik || _servis.Gecmis.Count == 0) return;
+
+            var secim = MessageBox.Show(
+                "Kaydedilmemiş bir sohbet var. Kapatmadan önce kaydetmek ister misiniz?",
+                "Çıkış", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+
+            if (secim == DialogResult.No) return;
+
+            // Evet veya İptal: şimdilik kapanmayı durdur.
+            e.Cancel = true;
+            if (secim == DialogResult.Yes && await GecmisiKaydetAsync())
+                Close(); // Kaydedildi; bayrak temizlendiği için tekrar sorulmaz.
+        }
+
+        /// <summary>Kaydetme penceresini açar; başarıyla kaydedilirse true döner.</summary>
+        private async Task<bool> GecmisiKaydetAsync()
+        {
             using var dlg = new SaveFileDialog
             {
                 Filter = "Sohbet geçmişi (*.json)|*.json",
                 FileName = $"sohbet_gecmisi_{DateTime.Now:yyyyMMdd_HHmm}.json"
             };
-            if (dlg.ShowDialog(this) != DialogResult.OK) return;
+            if (dlg.ShowDialog(this) != DialogResult.OK) return false;
 
             try
             {
                 await _servis.GecmisiKaydetAsync(dlg.FileName);
+                _kaydedilmemisDegisiklik = false;
                 DurumYaz($"Geçmiş kaydedildi: {Path.GetFileName(dlg.FileName)}");
+                return true;
             }
             catch (ChatServisiException ex)
             {
                 HataGoster(ex.Message);
+                return false;
             }
         }
 
@@ -97,6 +125,7 @@ namespace ChatbotApp
             try
             {
                 await _servis.GecmisiYukleAsync(dlg.FileName);
+                _kaydedilmemisDegisiklik = false;
                 rtbSohbet.Clear();
                 SistemNotuYaz($"'{Path.GetFileName(dlg.FileName)}' dosyasından {_servis.Gecmis.Count} mesaj yüklendi.");
                 foreach (var m in _servis.Gecmis)
@@ -148,6 +177,7 @@ namespace ChatbotApp
             {
                 string cevap = await _servis.MesajGonderAsync(metin);
                 BotMesajiYaz(cevap);
+                _kaydedilmemisDegisiklik = true;
                 DurumYaz($"Hazır — geçmişte {_servis.Gecmis.Count} mesaj var");
             }
             catch (ChatServisiException ex)

@@ -196,6 +196,7 @@ namespace ChatbotApp
             StartPosition = FormStartPosition.CenterScreen;
             Text = "YMH219 Chatbot - Ollama";
             Load += AnaForm_Load;
+            FormClosing += AnaForm_FormClosing;
             pnlUst.ResumeLayout(false);
             pnlUst.PerformLayout();
             pnlSistem.ResumeLayout(false);
