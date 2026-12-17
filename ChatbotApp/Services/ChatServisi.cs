@@ -67,14 +67,13 @@ namespace ChatbotApp.Services
                 using var yanit = await _http.PostAsJsonAsync("/api/chat", istek, iptal);
                 string govde = await yanit.Content.ReadAsStringAsync(iptal);
 
-                OllamaChatYaniti? sonuc = JsonSerializer.Deserialize<OllamaChatYaniti>(govde);
-
                 if (!yanit.IsSuccessStatusCode)
                 {
-                    string ayrinti = sonuc?.Hata ?? govde;
+                    string ayrinti = HataAyrintisiniAl(govde);
                     throw new ChatServisiException($"Sunucu hata döndürdü ({(int)yanit.StatusCode}): {ayrinti}");
                 }
 
+                OllamaChatYaniti? sonuc = JsonSerializer.Deserialize<OllamaChatYaniti>(govde);
                 string? cevap = sonuc?.Mesaj?.Icerik;
                 if (string.IsNullOrWhiteSpace(cevap))
                     throw new ChatServisiException("Modelden boş bir yanıt geldi.");
@@ -154,6 +153,29 @@ namespace ChatbotApp.Services
                 mesajlar.Add(new ChatMesaji(ChatMesaji.RolSistem, SistemTalimati.Trim()));
             mesajlar.AddRange(_gecmis);
             return mesajlar;
+        }
+
+        /// <summary>
+        /// Hata yanıtının gövdesinden okunabilir bir açıklama çıkarır.
+        /// Ollama genelde {"error": "..."} döndürür; gövde JSON değilse metnin kendisi kullanılır.
+        /// </summary>
+        private static string HataAyrintisiniAl(string govde)
+        {
+            if (string.IsNullOrWhiteSpace(govde))
+                return "Ayrıntı yok.";
+
+            try
+            {
+                var sonuc = JsonSerializer.Deserialize<OllamaChatYaniti>(govde);
+                if (!string.IsNullOrWhiteSpace(sonuc?.Hata))
+                    return sonuc.Hata;
+            }
+            catch (JsonException)
+            {
+                // Gövde JSON değil; düz metin olarak gösterilecek.
+            }
+
+            return govde.Length > 300 ? govde[..300] + "..." : govde;
         }
 
         /// <summary>Teknik istisnaları kullanıcıya gösterilebilecek mesajlara çevirir.</summary>
