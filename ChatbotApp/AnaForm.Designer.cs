@@ -18,7 +18,7 @@ namespace ChatbotApp
 
         private void InitializeComponent()
         {
-            pnlUst = new Panel();
+            pnlUst = new FlowLayoutPanel();
             lblModel = new Label();
             cmbModel = new ComboBox();
             btnYenile = new Button();
@@ -49,50 +49,45 @@ namespace ChatbotApp
             pnlUst.Controls.Add(btnKaydet);
             pnlUst.Controls.Add(btnYukle);
             pnlUst.Dock = DockStyle.Top;
-            pnlUst.Height = 44;
-            pnlUst.Padding = new Padding(8);
+            pnlUst.AutoSize = true;
+            pnlUst.WrapContents = true;
+            pnlUst.Padding = new Padding(6);
             //
             // lblModel
             //
             lblModel.AutoSize = true;
-            lblModel.Location = new Point(10, 13);
+            lblModel.Margin = new Padding(3, 9, 3, 3);
             lblModel.Text = "Model:";
             //
             // cmbModel
             //
             cmbModel.DropDownStyle = ComboBoxStyle.DropDown;
-            cmbModel.Location = new Point(64, 9);
+            cmbModel.Margin = new Padding(3, 5, 6, 3);
             cmbModel.Size = new Size(200, 23);
             cmbModel.TextChanged += cmbModel_TextChanged;
             //
             // btnYenile
             //
-            btnYenile.Location = new Point(270, 8);
-            btnYenile.Size = new Size(80, 27);
+            btnYenile.AutoSize = true;
+            btnYenile.Margin = new Padding(3, 3, 24, 3);
             btnYenile.Text = "Yenile";
             btnYenile.Click += btnYenile_Click;
             //
             // btnTemizle
             //
-            btnTemizle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnTemizle.Location = new Point(504, 8);
-            btnTemizle.Size = new Size(120, 27);
+            btnTemizle.AutoSize = true;
             btnTemizle.Text = "Geçmişi Temizle";
             btnTemizle.Click += btnTemizle_Click;
             //
             // btnKaydet
             //
-            btnKaydet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnKaydet.Location = new Point(630, 8);
-            btnKaydet.Size = new Size(70, 27);
+            btnKaydet.AutoSize = true;
             btnKaydet.Text = "Kaydet";
             btnKaydet.Click += btnKaydet_Click;
             //
             // btnYukle
             //
-            btnYukle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnYukle.Location = new Point(706, 8);
-            btnYukle.Size = new Size(70, 27);
+            btnYukle.AutoSize = true;
             btnYukle.Text = "Yükle";
             btnYukle.Click += btnYukle_Click;
             //
@@ -187,7 +182,7 @@ namespace ChatbotApp
 
         #endregion
 
-        private Panel pnlUst;
+        private FlowLayoutPanel pnlUst;
         private Label lblModel;
         private ComboBox cmbModel;
         private Button btnYenile;
