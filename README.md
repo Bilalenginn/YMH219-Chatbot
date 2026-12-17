@@ -76,7 +76,9 @@ Gereksinim: Windows, .NET 8 SDK.
 - **Sistem talimatı:** botun rolü arayüzden değiştirilebilir (varsayılan: Türkçe konuşan ders asistanı)
 - **Geçmişi temizleme** (onay sorularak)
 - **Geçmişi kaydetme / yükleme:** konuşma JSON dosyası olarak saklanır ve tekrar açılabilir
-- **Hata yönetimi:** Ollama kapalıysa, model yüklü değilse, zaman aşımı olursa veya yanıt çözümlenemezse anlaşılır bir mesaj gösterilir; uygulama çökmez
+- **Kaydedilmemiş sohbet uyarısı:** pencere kapatılırken kaydedilmemiş bir konuşma varsa kaydetmek isteyip istemediğiniz sorulur
+- **Sağ tık menüsü:** sohbetten seçili metni kopyalama, tümünü seçme ve botun son cevabını tek tıkla panoya kopyalama
+- **Hata yönetimi:** Ollama kapalıysa, model yüklü değilse, zaman aşımı olursa veya yanıt çözümlenemezse anlaşılır bir mesaj gösterilir (sunucunun döndürdüğü hata metni de gösterilir); uygulama çökmez
 - Yanıt beklenirken butonlar devre dışı kalır ve durum çubuğunda bilgi gösterilir
 
 ## Ekran Görüntüleri
