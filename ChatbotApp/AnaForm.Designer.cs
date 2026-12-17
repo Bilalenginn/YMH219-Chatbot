@@ -28,7 +28,12 @@ namespace ChatbotApp
             pnlSistem = new Panel();
             lblSistem = new Label();
             txtSistem = new TextBox();
+            components = new System.ComponentModel.Container();
             rtbSohbet = new RichTextBox();
+            mnuSohbet = new ContextMenuStrip(components);
+            mnuKopyala = new ToolStripMenuItem();
+            mnuTumunuSec = new ToolStripMenuItem();
+            mnuSonCevabiKopyala = new ToolStripMenuItem();
             pnlAlt = new Panel();
             txtMesaj = new TextBox();
             btnGonder = new Button();
@@ -120,6 +125,29 @@ namespace ChatbotApp
             rtbSohbet.Font = new Font("Segoe UI", 10.5F);
             rtbSohbet.ReadOnly = true;
             rtbSohbet.DetectUrls = true;
+            rtbSohbet.ContextMenuStrip = mnuSohbet;
+            //
+            // mnuSohbet
+            //
+            mnuSohbet.Items.AddRange(new ToolStripItem[] { mnuKopyala, mnuTumunuSec, mnuSonCevabiKopyala });
+            mnuSohbet.Opening += mnuSohbet_Opening;
+            //
+            // mnuKopyala
+            //
+            mnuKopyala.Text = "Kopyala";
+            mnuKopyala.ShortcutKeyDisplayString = "Ctrl+C";
+            mnuKopyala.Click += mnuKopyala_Click;
+            //
+            // mnuTumunuSec
+            //
+            mnuTumunuSec.Text = "Tümünü Seç";
+            mnuTumunuSec.ShortcutKeyDisplayString = "Ctrl+A";
+            mnuTumunuSec.Click += mnuTumunuSec_Click;
+            //
+            // mnuSonCevabiKopyala
+            //
+            mnuSonCevabiKopyala.Text = "Botun Son Cevabını Kopyala";
+            mnuSonCevabiKopyala.Click += mnuSonCevabiKopyala_Click;
             //
             // pnlAlt
             //
@@ -193,6 +221,10 @@ namespace ChatbotApp
         private Label lblSistem;
         private TextBox txtSistem;
         private RichTextBox rtbSohbet;
+        private ContextMenuStrip mnuSohbet;
+        private ToolStripMenuItem mnuKopyala;
+        private ToolStripMenuItem mnuTumunuSec;
+        private ToolStripMenuItem mnuSonCevabiKopyala;
         private Panel pnlAlt;
         private TextBox txtMesaj;
         private Button btnGonder;

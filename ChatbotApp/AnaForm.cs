@@ -112,6 +112,27 @@ namespace ChatbotApp
             }
         }
 
+        private void mnuSohbet_Opening(object? sender, System.ComponentModel.CancelEventArgs e)
+        {
+            mnuKopyala.Enabled = rtbSohbet.SelectionLength > 0;
+            mnuSonCevabiKopyala.Enabled = SonBotCevabi() != null;
+        }
+
+        private void mnuKopyala_Click(object? sender, EventArgs e) => rtbSohbet.Copy();
+
+        private void mnuTumunuSec_Click(object? sender, EventArgs e) => rtbSohbet.SelectAll();
+
+        private void mnuSonCevabiKopyala_Click(object? sender, EventArgs e)
+        {
+            string? cevap = SonBotCevabi();
+            if (cevap == null) return;
+            Clipboard.SetText(cevap);
+            DurumYaz("Botun son cevabı panoya kopyalandı");
+        }
+
+        private string? SonBotCevabi() =>
+            _servis.Gecmis.LastOrDefault(m => m.Rol == ChatMesaji.RolAsistan)?.Icerik;
+
         // ---------- İş akışı ----------
 
         private async Task MesajGonderAsync()
